@@ -110,24 +110,19 @@ The complete Python program is available in the Jupyter Notebook.
 
 **Input Image:** `hari.png`
 
+## CODE:
 
-
-## CODE 
-```
-
+```python
 import cv2
 import matplotlib.pyplot as plt
 
-# Load image
 img = cv2.imread('hari.png')
 
 if img is None:
     raise FileNotFoundError("Image not found! Check hari.png filename.")
 
-# Convert image to grayscale
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-# Load Haar Cascade classifiers
 face_cascade = cv2.CascadeClassifier(
     cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
 )
@@ -139,18 +134,10 @@ eye_cascade = cv2.CascadeClassifier(
 if face_cascade.empty() or eye_cascade.empty():
     raise RuntimeError("Haar Cascade files could not be loaded!")
 
-
-# --------------------------------------------------
-# 1. REGION OF INTEREST (ROI) EXTRACTION
-# --------------------------------------------------
-
-# Convert BGR to RGB
 rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
-# Extract ROI
 roi = rgb[100:300, 100:300]
 
-# Display original image and ROI
 plt.figure(figsize=(10, 5))
 
 plt.subplot(1, 2, 1)
@@ -165,15 +152,8 @@ plt.axis('off')
 
 plt.show()
 
-
-# --------------------------------------------------
-# 2. EYE DETECTION
-# --------------------------------------------------
-
-# Read image
 eye_img = img.copy()
 
-# Detect faces to locate eyes
 faces = face_cascade.detectMultiScale(
     gray,
     scaleFactor=1.1,
@@ -181,12 +161,10 @@ faces = face_cascade.detectMultiScale(
     minSize=(100, 100)
 )
 
-# Detect eyes inside each face
 for (x, y, w, h) in faces:
 
     face_gray = gray[y:y+h, x:x+w]
 
-    # Extract upper portion of face
     upper_face = face_gray[0:int(h * 0.55), :]
 
     eyes = eye_cascade.detectMultiScale(
@@ -196,7 +174,6 @@ for (x, y, w, h) in faces:
         minSize=(25, 15)
     )
 
-    # Draw rectangles around detected eyes
     for (ex, ey, ew, eh) in eyes:
         cv2.rectangle(
             eye_img,
@@ -206,22 +183,14 @@ for (x, y, w, h) in faces:
             2
         )
 
-# Convert BGR to RGB
 eye_img = cv2.cvtColor(eye_img, cv2.COLOR_BGR2RGB)
 
-# Display eye detection output
 plt.figure(figsize=(8, 8))
 plt.imshow(eye_img)
 plt.title("Eye Detection")
 plt.axis('off')
 plt.show()
 
-
-# --------------------------------------------------
-# 3. FACE DETECTION
-# --------------------------------------------------
-
-# Detect faces
 faces = face_cascade.detectMultiScale(
     gray,
     scaleFactor=1.1,
@@ -230,7 +199,6 @@ faces = face_cascade.detectMultiScale(
 
 face_img = img.copy()
 
-# Draw rectangles around detected faces
 for (x, y, w, h) in faces:
     cv2.rectangle(
         face_img,
@@ -240,10 +208,8 @@ for (x, y, w, h) in faces:
         2
     )
 
-# Convert BGR to RGB
 face_img = cv2.cvtColor(face_img, cv2.COLOR_BGR2RGB)
 
-# Display face detection output
 plt.figure(figsize=(8, 8))
 plt.imshow(face_img)
 plt.title("Face Detection")
@@ -251,20 +217,50 @@ plt.axis('off')
 plt.show()
 ```
 
+## WORKFLOW:
+
+```text
+Start
+  |
+Import Libraries
+  |
+Load Input Image
+  |
+Convert Image to Grayscale and RGB
+  |
+Load Haar Cascade Classifiers
+  |
+Extract Region of Interest (ROI)
+  |
+Perform Eye Detection
+  |
+Perform Face Detection
+  |
+Perform Real-Time Webcam Face Detection
+  |
+Display Results
+  |
+Stop
+```
+
 ## OUTPUT:
 
 ### 1. Region of Interest (ROI) Extraction
+
 <img width="1022" height="510" alt="image" src="https://github.com/user-attachments/assets/b73c3835-9f47-4799-85f3-6f28df5f868a" />
 
 ### 2. Eye Detection
+
 <img width="600" height="622" alt="image" src="https://github.com/user-attachments/assets/edc460b7-a420-4ad2-b490-b356d4dc8c21" />
 
 ### 3. Face Detection
+
 <img width="595" height="625" alt="image" src="https://github.com/user-attachments/assets/ab667a3d-ee9f-4ef0-a8f4-df31bf20b556" />
 
 ### 4. Real-Time Webcam Face Detection
+
 <img width="905" height="690" alt="image" src="https://github.com/user-attachments/assets/0c2bd0a9-1f4e-41d9-93e8-0e3fb17437dd" />
 
 ## RESULT:
 
-Thus, the Python program for extracting the Region of Interest, detecting faces and eyes using Haar Cascade classifiers, and performing real-time face detection using OpenCV and Matplotlib was executed successfully.
+Thus, the Python program for extracting the Region of Interest, detecting faces and eyes using Haar Cascade classifiers, and performing real-time face detection using OpenCV was successfully implemented.
